@@ -79,3 +79,7 @@ jobs:
             --title='Bump vulnerable dependencies' \
             --body='_This Pull Request was created automatically based on at
           least one known vulnerability detected in CI._'
+
+          gh workflow run 'audit-dev.yml' \
+            --repo "${REPOSITORY}" \
+            --ref 'bump-vulnerable-dependencies'
