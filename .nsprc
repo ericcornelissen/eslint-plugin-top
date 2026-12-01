@@ -29,9 +29,34 @@
     "expiry": "2027-01-01",
     "notes": "Backported to 13.0.7 (https://github.com/isaacs/node-glob/issues/664)"
   },
+  "GHSA-qxr8-q827-836c": {
+    "active": true,
+    "expiry": "2027-01-01",
+    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+  },
   "GHSA-g3hv-75wg-m249": {
     "active": true,
     "expiry": "2027-01-01",
     "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+  },
+  "GHSA-q8mj-m7cp-5q26": {
+    "active": true,
+    "expiry": "2027-01-01",
+    "notes": "Low to no impact; Tracked in https://github.com/microsoft/typed-rest-client/issues/400"
+  },
+  "GHSA-x5fp-wj9c-mxmx": {
+    "active": true,
+    "expiry": "2027-01-01",
+    "notes": "Low to no impact; Tracked in https://github.com/microsoft/typed-rest-client/issues/400"
+  },
+  "GHSA-4mjr-xmp4-gh2g": {
+    "active": true,
+    "expiry": "2027-01-01",
+    "notes": "Low to no impact; Tracked in https://github.com/microsoft/typed-rest-client/issues/400"
+  },
+  "GHSA-6pq8-jhm2-2vcw": {
+    "active": true,
+    "expiry": "2027-01-01",
+    "notes": "Low to no impact; Tracked in https://github.com/microsoft/typed-rest-client/issues/400"
   }
 }
