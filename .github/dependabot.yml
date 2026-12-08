@@ -31,9 +31,6 @@ updates:
       - ci/cd
       - dependencies
     groups:
-      asdf-vm:
-        patterns:
-          - asdf-vm/actions/*
       codeql:
         patterns:
           - github/codeql-action/*
