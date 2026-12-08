@@ -445,8 +445,12 @@ const valid: RuleTester.ValidTestCase[] = [
       options: [{allowedCalls: ['Symbol.for']}]
     },
     {
-      code: `const symbol = x.y.z();`,
+      code: `const three = x.y.z();`,
       options: [{allowedCalls: ['x.y.z']}]
+    },
+    {
+      code: `const four = a.b.c.d();`,
+      options: [{allowedCalls: ['a.b.c.d']}]
     }
   ],
 
