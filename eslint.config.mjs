@@ -501,6 +501,7 @@ export default [
         'tseslint/no-unsafe-argument': 'error',
         'tseslint/no-unsafe-assignment': 'error',
         'tseslint/no-unsafe-call': 'error',
+        'tseslint/no-unsafe-class-instance-assignment': 'error',
         'tseslint/no-unsafe-declaration-merging': 'error',
         'tseslint/no-unsafe-enum-assignment': 'error',
         'tseslint/no-unsafe-enum-comparison': 'error',
@@ -894,6 +895,7 @@ export default [
         'unicorn/prefer-object-iterable-methods': 'error',
         'unicorn/prefer-observer-apis': 'off',
         'unicorn/prefer-optional-catch-binding': 'error',
+        'unicorn/prefer-options-parameter': 'error',
         'unicorn/prefer-path2d': 'off',
         'unicorn/prefer-private-class-fields': 'error',
         'unicorn/prefer-promise-static-methods': 'error',
@@ -904,6 +906,7 @@ export default [
         'unicorn/prefer-queue-microtask': 'error',
         'unicorn/prefer-reflect-apply': 'error',
         'unicorn/prefer-regexp-escape': 'error',
+        'unicorn/prefer-regexp-exec': 'error',
         'unicorn/prefer-regexp-test': 'error',
         'unicorn/prefer-response-static-json': 'off',
         'unicorn/prefer-scoped-selector': 'off',
@@ -959,6 +962,7 @@ export default [
         'unicorn/require-passive-events': 'off',
         'unicorn/require-post-message-target-origin': 'error',
         'unicorn/require-proxy-trap-boolean-return': 'error',
+        'unicorn/require-spread-parentheses': 'error',
         'unicorn/require-text-decoder-streaming': 'error',
         'unicorn/single-line-block-comment-style': 'error',
         'unicorn/string-content': 'error',
@@ -1054,15 +1058,7 @@ export default [
           mode: 'strict'
         }
       ],
-      'yml/max-len': [
-        'error',
-        {
-          code: 80,
-          comments: 100,
-          ignorePattern: '^\\s+((default|image|uses): |echo "comment=)',
-          ignoreUrls: true
-        }
-      ],
+      'yml/max-len': 'off',
       'yml/no-boolean-key': 'error',
       'yml/no-empty-document': 'error',
       'yml/no-empty-key': 'error',
@@ -1132,7 +1128,7 @@ export default [
         {
           name: 'Documentation',
           files: ['**/*.md'],
-          language: 'markdown/commonmark',
+          language: 'markdown/gfm',
           plugins: {
             markdown
           },

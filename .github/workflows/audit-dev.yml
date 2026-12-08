@@ -1,15 +1,12 @@
 name: Audit (dev)
 on:
-  push:
-    branches:
-      - bump-vulnerable-dependencies
   pull_request:
     paths:
       - .github/workflows/audit-dev.yml
       - .ndmrc
       - .nsprc
   schedule:
-    - cron: '0 1 * * 2'
+    - cron: '0 1 1 * *'
   workflow_dispatch: ~
 
 permissions: read-all
@@ -82,3 +79,7 @@ jobs:
             --title='Bump vulnerable dependencies' \
             --body='_This Pull Request was created automatically based on at
           least one known vulnerability detected in CI._'
+
+          gh workflow run 'audit-dev.yml' \
+            --repo "${REPOSITORY}" \
+            --ref 'bump-vulnerable-dependencies'
