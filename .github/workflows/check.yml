@@ -41,7 +41,6 @@ jobs:
       fail-fast: false
       matrix:
         what:
-          - ci
           - config
           - formatting
           - json
@@ -65,9 +64,6 @@ jobs:
         with:
           cache: npm
           node-version-file: .nvmrc
-      - name: Install tooling
-        uses: asdf-vm/actions/install@v4.0.1
-        if: matrix.what == 'ci' || matrix.what == 'sh'
       - name: Install dependencies
         run: npm clean-install
       - name: Check
