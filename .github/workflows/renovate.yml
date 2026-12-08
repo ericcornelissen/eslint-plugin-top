@@ -1,0 +1,118 @@
+name: Renovate
+on:
+  pull_request: ~
+  push:
+    branches:
+      - renovate/**
+
+permissions: read-all
+
+jobs:
+  ghasum:
+    name: Update gha.sum
+    runs-on: ubuntu-26.04
+    if: github.event_name == 'push' && github.actor == 'renovate[bot]'
+    steps:
+      - name: Verify action checksums
+        uses: $/.github/actions/ghasum
+        with:
+          mode: install
+      - name: Create automation token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        id: automation-token
+        with:
+          client-id: ${{ secrets.AUTOMATION_APP_ID }}
+          permission-contents: write # To push a commit
+          permission-workflows: write # To push gha.sum
+          private-key: ${{ secrets.AUTOMATION_APP_PRIVATE_KEY }}
+      - name: Checkout repository
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          token: ${{ steps.automation-token.outputs.token }}
+          persist-credentials: true # To push a commit
+      - name: Update gha.sum
+        run: ghasum update
+      - name: Commit gha.sum
+        uses: stefanzweifel/git-auto-commit-action@4a55954c782fc1ea30b9056cd3e7a2b40ca8887d # v7.2.0
+        with:
+          commit_message: Update ghasum checksums
+          file_pattern: .github/workflows/gha.sum
+  gha-release:
+    name: GitHub Actions Release Immutability
+    runs-on: ubuntu-26.04
+    if: github.event_name == 'pull_request' && github.actor == 'renovate[bot]'
+    permissions:
+      pull-requests: write # To comment on a Pull Request
+    steps:
+      - name: Verify action checksums
+        uses: $/.github/actions/ghasum
+      - name: Parse
+        id: parse
+        shell: bash
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          ROW=$(echo "${BODY}" | grep -m1 '^| .* | action |') || true
+          REPO=$(echo "${ROW}" | cut -d'|' -f2 | sed -nE 's/.*\[([^]]+)\].*/\1/p')
+          OLD=$(echo "${ROW}" | cut -d'|' -f5 | awk -F'`' '{print $2}')
+          NEW=$(echo "${ROW}" | cut -d'|' -f5 | awk -F'`' '{print $4}')
+
+          {
+            echo "repo=$REPO"
+            echo "new=$NEW"
+            echo "old=$OLD"
+          } >>"$GITHUB_OUTPUT"
+      - name: Check
+        if: steps.parse.outputs.repo != ''
+        id: check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEW: ${{ steps.parse.outputs.new }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          OLD: ${{ steps.parse.outputs.old }}
+          THAT_REPO: ${{ steps.parse.outputs.repo }}
+          THIS_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          WAS_IMMUTABLE=$(gh release view "${OLD}" --repo "${THAT_REPO}" --json isImmutable | jq .isImmutable)
+          IS_IMMUTABLE=$(gh release view "${NEW}" --repo "${THAT_REPO}" --json isImmutable | jq .isImmutable)
+
+          echo "::debug::was ${WAS_IMMUTABLE}; is ${IS_IMMUTABLE}"
+          case "${WAS_IMMUTABLE};${IS_IMMUTABLE}" in
+          'true;true')
+            COMMENT=""
+            ;;
+          'false;false')
+            COMMENT="${OLD} was not an immutable release and ${NEW} still is not. :neutral_face:"
+            ;;
+          'true;false')
+            COMMENT="${OLD} was an immutable release but ${NEW} is not. :cry:"
+            ;;
+          'false;true')
+            COMMENT="${OLD} was not an immutable release but ${NEW} is! :smile:"
+            ;;
+          esac
+
+          exists=$(gh pr view "${NUMBER}" --repo "${THIS_REPO}" --json comments | jq --raw-output --arg comment "${COMMENT}" 'any(.comments[].body; . == $comment)')
+          if [[ ${exists} == 'true' ]]; then
+            echo '::debug::comment exists, not commenting again'
+            SKIP='true'
+          else
+            echo '::debug::comment does not yet exists'
+            SKIP='false'
+          fi
+
+          echo "comment=${COMMENT}" >>"$GITHUB_OUTPUT"
+          echo "skip=${SKIP}" >>"$GITHUB_OUTPUT"
+      - name: Comment
+        if: steps.parse.outputs.repo != '' && steps.check.outputs.comment != '' && steps.check.outputs.skip == 'false'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMENT: ${{ steps.check.outputs.comment }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          THIS_REPO: ${{ github.repository }}
+        run: |
+          gh pr comment "${NUMBER}" --repo "${THIS_REPO}" --body "${COMMENT}"

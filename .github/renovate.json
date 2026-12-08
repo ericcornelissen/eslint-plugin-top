@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      "matchManagers": ["github-actions"],
+      "addLabels": ["ci/cd"],
+      "schedule": "* 1-3 * * 1-5",
+      "minimumReleaseAge": "2 days",
+      "prConcurrentLimit": 1
+    },
+    {
+      "matchManagers": ["npm"],
+      "schedule": "* 1-3 * * 1-5",
+      "minimumReleaseAge": "2 days",
+      "prConcurrentLimit": 1
+    },
+    {
+      "matchManagers": ["nvm"],
+      "addLabels": ["meta"],
+      "schedule": "* 1-3 * * 1-5",
+      "minimumReleaseAge": "7 days",
+      "prConcurrentLimit": 1
+    }
+  ]
+}
