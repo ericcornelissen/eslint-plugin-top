@@ -17,7 +17,7 @@ jobs:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0 # To obtain all tags
           persist-credentials: false
@@ -43,7 +43,7 @@ jobs:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0 # To fetch all major version branches
       - name: Get major version
@@ -78,7 +78,7 @@ jobs:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
       - name: Checkout repository
-        uses: actions/checkout@v7.0.0
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install Node.js
