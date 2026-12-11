@@ -248,7 +248,7 @@ jobs:
           cache: npm
           node-version-file: .nvmrc
       - name: Cache Stryker incremental report
-        uses: actions/cache@v6.0.0
+        uses: actions/cache@v6.1.0
         with:
           path: .cache/stryker-incremental.json
           key: mutation-${{ github.run_number }}
