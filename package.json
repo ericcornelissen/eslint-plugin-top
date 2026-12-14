@@ -64,7 +64,7 @@
     "prettier": "3.9.6",
     "publint": "0.3.25",
     "secretlint": "14.1.0",
-    "strip-directives": "2.2.2",
+    "strip-directives": "2.2.3",
     "ts-node": "10.9.2",
     "type-coverage": "2.31.0",
     "typescript": "6.0.3"
