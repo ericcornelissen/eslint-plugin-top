@@ -16,5 +16,12 @@
         "#expire": "2027-01-01"
       }
     }
+  },
+  "+": {
+    "glob@v13": {
+      "#ignore": "low to no impact, updates needs to propagate across the ecosystem",
+      "#expire": "2027-06-01",
+      "#scope": ["dev"]
+    }
   }
 }

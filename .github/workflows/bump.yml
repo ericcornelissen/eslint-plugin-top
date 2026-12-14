@@ -1,7 +1,7 @@
 name: Bump
 on:
   schedule:
-    - cron: '0 1 * * 1'
+    - cron: '0 1 1 * *'
   workflow_dispatch: ~
 
 permissions: read-all
