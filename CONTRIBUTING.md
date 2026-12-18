@@ -88,8 +88,6 @@ To be able to contribute you need the following tooling:
 - [git];
 - [Node.js] v26.0.0 or higher and [npm] v10.0.0 or higher;
 - (Recommended) a code editor with [EditorConfig] support;
-- (Optional) [actionlint] (see `.tool-versions` for preferred version);
-- (Optional) [ShellCheck] (see `.tool-versions` for preferred version);
 
 ### Workflow
 
@@ -125,17 +123,16 @@ On top of that, the project uses static analysis tools to catch mistakes. Use
 `npm run check` to run all checks, or use one of the following commands to check
 your changes if applicable:
 
-| What          | Command                  | Tool                        |
-| :------------ | :----------------------- | :-------------------------- |
-| CI workflows  | `npm run check:ci`       | [actionlint] & [ShellCheck] |
-| JSON          | `npm run check:json`     | [@eslint/json]              |
-| Licenses      | `npm run check:licenses` | [licensee]                  |
-| Lockfile      | `npm run check:lockfile` | [lockfile-lint]             |
-| Manifest      | `npm run check:manifest` | [publint]                   |
-| MarkDown      | `npm run check:md`       | [@eslint/markdown]          |
-| TypeScript    | `npm run check:ts`       | [@typescript-eslint]        |
-| Type coverage | `npm run check:types`    | [type-coverage]             |
-| YAML          | `npm run check:yml`      | [eslint-plugin-yml]         |
+| What          | Command                  | Tool                 |
+| :------------ | :----------------------- | :------------------- |
+| JSON          | `npm run check:json`     | [@eslint/json]       |
+| Licenses      | `npm run check:licenses` | [licensee]           |
+| Lockfile      | `npm run check:lockfile` | [lockfile-lint]      |
+| Manifest      | `npm run check:manifest` | [publint]            |
+| MarkDown      | `npm run check:md`       | [@eslint/markdown]   |
+| TypeScript    | `npm run check:ts`       | [@typescript-eslint] |
+| Type coverage | `npm run check:types`    | [type-coverage]      |
+| YAML          | `npm run check:yml`      | [eslint-plugin-yml]  |
 
 #### Testing
 
@@ -245,7 +242,6 @@ This will create a directory called `dist` (note that this ignored by git).
 [@eslint/json]: https://www.npmjs.com/package/@eslint/json
 [@eslint/markdown]: https://www.npmjs.com/package/@eslint/markdown
 [@typescript-eslint]: https://typescript-eslint.io/
-[actionlint]: https://github.com/rhysd/actionlint
 [better-npm-audit]: https://www.npmjs.com/package/better-npm-audit
 [bug report]: https://github.com/ericcornelissen/eslint-plugin-top/issues/new?labels=bug
 [depreman]: https://www.npmjs.com/package/depreman
@@ -266,6 +262,5 @@ This will create a directory called `dist` (note that this ignored by git).
 [publint]: https://www.npmjs.com/package/publint
 [ruletester]: https://eslint.org/docs/latest/developer-guide/nodejs-api#ruletester
 [security policy]: ./SECURITY.md
-[shellcheck]: https://github.com/koalaman/shellcheck
 [stryker]: https://stryker-mutator.io/
 [type-coverage]: https://www.npmjs.com/package/type-coverage

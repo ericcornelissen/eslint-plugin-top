@@ -1,7 +1,0 @@
-# Configuration file for actionlint (https://github.com/rhysd/actionlint)
-
-paths:
-  .github/workflows/*.yml:
-    ignore:
-      - SC2016:info
-      - specifying action "\$

@@ -1,7 +1,9 @@
 {
-  "better-npm-audit@^3.11.0": {
-    "lodash.get@4.4.2": {
-      "#ignore": "better-npm-audit promises support with Node.js <14.0.0"
+  "+": {
+    "glob@v13": {
+      "#ignore": "low to no impact, updates needs to propagate across the ecosystem",
+      "#expire": "2027-06-01",
+      "#scope": ["dev"]
     }
   }
 }

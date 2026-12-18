@@ -445,8 +445,12 @@ const valid: RuleTester.ValidTestCase[] = [
       options: [{allowedCalls: ['Symbol.for']}]
     },
     {
-      code: `const symbol = x.y.z();`,
+      code: `const three = x.y.z();`,
       options: [{allowedCalls: ['x.y.z']}]
+    },
+    {
+      code: `const four = a.b.c.d();`,
+      options: [{allowedCalls: ['a.b.c.d']}]
     }
   ],
 
@@ -822,6 +826,13 @@ const valid: RuleTester.ValidTestCase[] = [
     {
       code: `const l04 = ok() && b;`,
       options: [{...options.allowDerived, allowedCalls: ['ok']}]
+    },
+    {
+      code: `
+        // desugars to 'const l05 = a && a.b;'
+        const l05 = a?.b;
+      `,
+      options: [options.allowDerived]
     },
     {
       code: `const u01 = -a;`,
@@ -1832,6 +1843,19 @@ const invalid: RuleTester.InvalidTestCase[] = [
           column: 1,
           endLine: 1,
           endColumn: 28
+        }
+      ]
+    },
+    {
+      code: `foo.bar[baz]();`,
+      options: [{allowedCalls: ['foo.bar.baz'], ...options.allowDerived}],
+      errors: [
+        {
+          messageId: '0',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 15
         }
       ]
     },

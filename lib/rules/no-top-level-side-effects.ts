@@ -15,16 +15,16 @@ import type {
 
 import {getProgram, isCommonJs, isTopLevel} from '../helpers';
 
-type Options = {
+interface Options {
   readonly allowDerived: boolean;
-  readonly allowedCalls: ReadonlyArray<string>;
-  readonly allowedNews: ReadonlyArray<string>;
+  readonly allowedCalls: readonly string[];
+  readonly allowedNews: readonly string[];
   readonly allowFunctionProperties: boolean;
   readonly allowIIFE: boolean;
   readonly allowPropertyAccess: boolean;
   readonly commonjs: boolean | undefined;
   readonly isCommonjs: (node: Rule.Node) => boolean;
-};
+}
 
 const defaultOptions: Omit<Options, 'isCommonjs'> = {
   allowDerived: false,
@@ -149,13 +149,11 @@ function isShadowingRequire(node: VariableDeclarator): boolean {
     case 'ArrayPattern': {
       for (const element of node.id.elements) {
         if (
-          (element !== null &&
-            element.type === 'Identifier' &&
-            element.name === 'require') ||
-          (element !== null &&
-            element.type === 'RestElement' &&
-            element.argument.type === 'Identifier' &&
-            element.argument.name === 'require')
+          element !== null &&
+          ((element.type === 'Identifier' && element.name === 'require') ||
+            (element.type === 'RestElement' &&
+              element.argument.type === 'Identifier' &&
+              element.argument.name === 'require'))
         ) {
           return true;
         }
@@ -186,26 +184,27 @@ function isShadowingRequire(node: VariableDeclarator): boolean {
 
 function toJs(node: MemberExpression): string | undefined {
   const id: string[] = [];
-  while (true) {
+  while (node.object.type === 'MemberExpression') {
     if (node.computed) {
-      return undefined;
+      break;
     }
 
     const property = node.property as Identifier; // type-coverage:ignore-line
     id.push(property.name);
 
-    if (node.object.type === 'MemberExpression') {
-      node = node.object;
-    } else if (node.object.type === 'Identifier') {
-      id.push(node.object.name);
-      break;
-    } else {
-      return undefined;
-    }
+    node = node.object;
+  }
+
+  if (node.computed || node.object.type !== 'Identifier') {
+    return undefined;
   }
 
   id.reverse();
-  return id.join('.');
+
+  const suffix = id.length > 0 ? `.${id.join('.')}` : '';
+  const property = node.property as Identifier; // type-coverage:ignore-line
+
+  return `${node.object.name}.${property.name}${suffix}`;
 }
 
 export const noTopLevelSideEffects: Rule.RuleModule = {
@@ -271,12 +270,11 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
     const options: Options = {
       ...defaultOptions,
       ...provided,
-      isCommonjs: (node) =>
-        options.commonjs === undefined ? isCommonJs(node) : options.commonjs
+      isCommonjs: (node) => options.commonjs ?? isCommonJs(node)
     };
 
     return {
-      AssignmentExpression: (node) => {
+      AssignmentExpression: (node): void => {
         if (isCommonJsExportAssignment(node) && options.isCommonjs(node)) {
           return;
         }
@@ -297,12 +295,8 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      AwaitExpression: (node) => {
-        if (!isTopLevel(node)) {
-          return;
-        }
-
-        if (node.argument.type === 'ImportExpression') {
+      AwaitExpression: (node): void => {
+        if (node.argument.type === 'ImportExpression' || !isTopLevel(node)) {
           return;
         }
 
@@ -311,12 +305,8 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      BinaryExpression: (node) => {
-        if (options.allowDerived) {
-          return;
-        }
-
-        if (!isTopLevel(node)) {
+      BinaryExpression: (node): void => {
+        if (options.allowDerived || !isTopLevel(node)) {
           return;
         }
 
@@ -325,20 +315,13 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      CallExpression: (node) => {
-        if (options.allowedCalls.some((name) => isCallTo(node, name))) {
-          return;
-        }
-
-        if (isIIFE(node) && options.allowIIFE) {
-          return;
-        }
-
-        if (isCallTo(node, 'require') && options.isCommonjs(node)) {
-          return;
-        }
-
-        if (!isTopLevel(node)) {
+      CallExpression: (node): void => {
+        if (
+          options.allowedCalls.some((name) => isCallTo(node, name)) ||
+          (isIIFE(node) && options.allowIIFE) ||
+          (isCallTo(node, 'require') && options.isCommonjs(node)) ||
+          !isTopLevel(node)
+        ) {
           return;
         }
 
@@ -347,7 +330,17 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      ChainExpression: (node) => {
+      ChainExpression: (node): void => {
+        if (options.allowDerived || !isTopLevel(node)) {
+          return;
+        }
+
+        context.report({
+          node,
+          messageId: disallowedSideEffect.id
+        });
+      },
+      ConditionalExpression: (node): void => {
         if (!isTopLevel(node)) {
           return;
         }
@@ -357,7 +350,7 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      ConditionalExpression: (node) => {
+      DoWhileStatement: (node): void => {
         if (!isTopLevel(node)) {
           return;
         }
@@ -367,7 +360,7 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      DoWhileStatement: (node) => {
+      ForInStatement: (node): void => {
         if (!isTopLevel(node)) {
           return;
         }
@@ -377,7 +370,7 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      ForInStatement: (node) => {
+      ForOfStatement: (node): void => {
         if (!isTopLevel(node)) {
           return;
         }
@@ -387,7 +380,7 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      ForOfStatement: (node) => {
+      ForStatement: (node): void => {
         if (!isTopLevel(node)) {
           return;
         }
@@ -397,17 +390,7 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      ForStatement: (node) => {
-        if (!isTopLevel(node)) {
-          return;
-        }
-
-        context.report({
-          node,
-          messageId: disallowedSideEffect.id
-        });
-      },
-      FunctionDeclaration: (node) => {
+      FunctionDeclaration: (node): void => {
         if (!isTopLevel(node)) {
           return;
         }
@@ -419,7 +402,7 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           });
         }
       },
-      IfStatement: (node) => {
+      IfStatement: (node): void => {
         if (!isTopLevel(node)) {
           return;
         }
@@ -429,12 +412,8 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      LogicalExpression: (node) => {
-        if (options.allowDerived) {
-          return;
-        }
-
-        if (!isTopLevel(node)) {
+      LogicalExpression: (node): void => {
+        if (options.allowDerived || !isTopLevel(node)) {
           return;
         }
 
@@ -443,7 +422,7 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      MemberExpression: (node) => {
+      MemberExpression: (node): void => {
         if (node.parent.type === 'CallExpression') {
           return; // Prefer reporting as respective expression.
         }
@@ -468,12 +447,11 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      NewExpression: (node) => {
-        if (options.allowedNews.some((name) => isNew(node, name))) {
-          return;
-        }
-
-        if (!isTopLevel(node)) {
+      NewExpression: (node): void => {
+        if (
+          options.allowedNews.some((name) => isNew(node, name)) ||
+          !isTopLevel(node)
+        ) {
           return;
         }
 
@@ -482,16 +460,8 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      Property: (node) => {
-        if (options.allowDerived) {
-          return;
-        }
-
-        if (!node.computed) {
-          return;
-        }
-
-        if (!isTopLevel(node)) {
+      Property: (node): void => {
+        if (options.allowDerived || !node.computed || !isTopLevel(node)) {
           return;
         }
 
@@ -500,11 +470,17 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      SpreadElement: (node) => {
-        if (options.allowDerived) {
+      SpreadElement: (node): void => {
+        if (options.allowDerived || !isTopLevel(node)) {
           return;
         }
 
+        context.report({
+          node,
+          messageId: disallowedSideEffect.id
+        });
+      },
+      SwitchStatement: (node): void => {
         if (!isTopLevel(node)) {
           return;
         }
@@ -514,7 +490,7 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      SwitchStatement: (node) => {
+      TaggedTemplateExpression: (node): void => {
         if (!isTopLevel(node)) {
           return;
         }
@@ -524,7 +500,21 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      TaggedTemplateExpression: (node) => {
+      TemplateLiteral: (node): void => {
+        if (
+          options.allowDerived ||
+          node.expressions.length === 0 ||
+          !isTopLevel(node)
+        ) {
+          return;
+        }
+
+        context.report({
+          node,
+          messageId: disallowedSideEffect.id
+        });
+      },
+      ThrowStatement: (node): void => {
         if (!isTopLevel(node)) {
           return;
         }
@@ -534,15 +524,7 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      TemplateLiteral: (node) => {
-        if (options.allowDerived) {
-          return;
-        }
-
-        if (node.expressions.length === 0) {
-          return;
-        }
-
+      TryStatement: (node): void => {
         if (!isTopLevel(node)) {
           return;
         }
@@ -552,27 +534,7 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      ThrowStatement: (node) => {
-        if (!isTopLevel(node)) {
-          return;
-        }
-
-        context.report({
-          node,
-          messageId: disallowedSideEffect.id
-        });
-      },
-      TryStatement: (node) => {
-        if (!isTopLevel(node)) {
-          return;
-        }
-
-        context.report({
-          node,
-          messageId: disallowedSideEffect.id
-        });
-      },
-      UnaryExpression: (node) => {
+      UnaryExpression: (node): void => {
         if (options.allowDerived) {
           return;
         }
@@ -590,7 +552,7 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      UpdateExpression: (node) => {
+      UpdateExpression: (node): void => {
         if (!isTopLevel(node)) {
           return;
         }
@@ -600,7 +562,7 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           messageId: disallowedSideEffect.id
         });
       },
-      VariableDeclarator: (node) => {
+      VariableDeclarator: (node): void => {
         if (!isTopLevel(node)) {
           return;
         }
@@ -619,7 +581,7 @@ export const noTopLevelSideEffects: Rule.RuleModule = {
           });
         }
       },
-      WhileStatement: (node) => {
+      WhileStatement: (node): void => {
         if (!isTopLevel(node)) {
           return;
         }

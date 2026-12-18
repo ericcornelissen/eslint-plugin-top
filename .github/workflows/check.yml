@@ -12,7 +12,7 @@ permissions: read-all
 jobs:
   build:
     name: Build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
@@ -21,7 +21,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node.js
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.2.0
         with:
           cache: npm
           node-version-file: .nvmrc
@@ -37,18 +37,19 @@ jobs:
           retention-days: 1
   check:
     name: ${{ matrix.what }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
         what:
-          - ci
+          - config
           - formatting
           - json
           - licenses
           - lockfile
           - manifest
           - md
+          - secrets
           - ts
           - types
           - yml
@@ -60,13 +61,10 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node.js
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.2.0
         with:
           cache: npm
           node-version-file: .nvmrc
-      - name: Install tooling
-        uses: asdf-vm/actions/install@v4.0.1
-        if: matrix.what == 'ci' || matrix.what == 'sh'
       - name: Install dependencies
         run: npm clean-install
       - name: Check
@@ -75,7 +73,7 @@ jobs:
           WHAT: ${{ matrix.what }}
   codeql:
     name: CodeQL (${{ matrix.what }})
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs:
       - build
     permissions:
@@ -94,82 +92,15 @@ jobs:
         with:
           persist-credentials: false
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v4.37.6
+        uses: github/codeql-action/init@v4.39.3
         with:
           config-file: ./.github/codeql.yml
           languages: ${{ matrix.what }}
       - name: Perform CodeQL analysis
-        uses: github/codeql-action/analyze@v4.37.6
-  gha-release:
-    name: GitHub Actions Release Immutability
-    runs-on: ubuntu-24.04
-    if: github.event_name == 'pull_request' && startsWith(github.event.pull_request.head.ref || github.ref_name, 'dependabot/github_actions/')
-    permissions:
-      pull-requests: write # To comment on a Pull Request
-    steps:
-      - name: Verify action checksums
-        uses: $/.github/actions/ghasum
-      - name: Parse
-        id: parse
-        shell: bash
-        env:
-          TITLE: ${{ github.event.pull_request.title }}
-        run: |
-          REPO=$(echo "${TITLE}" | awk -F' ' '{print $2}')
-          OLD=$(echo "${TITLE}" | awk -F' ' '{print $4}')
-          NEW=$(echo "${TITLE}" | awk -F' ' '{print $6}')
-
-          {
-            echo "repo=${REPO}"
-            echo "new=${NEW}"
-            echo "old=${OLD}"
-          } >>"${GITHUB_OUTPUT}"
-      - name: Check
-        id: check
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          NEW: ${{ steps.parse.outputs.new }}
-          OLD: ${{ steps.parse.outputs.old }}
-          REPO: ${{ steps.parse.outputs.repo }}
-        run: |
-          set -euo pipefail
-
-          WAS_IMMUTABLE=$(gh release view "v${OLD}" --repo "${REPO}" --json isImmutable | jq .isImmutable)
-          IS_IMMUTABLE=$(gh release view "v${NEW}" --repo "${REPO}" --json isImmutable | jq .isImmutable)
-
-          echo "::debug::was ${WAS_IMMUTABLE}; is ${IS_IMMUTABLE}"
-          {
-          case "${WAS_IMMUTABLE};${IS_IMMUTABLE}" in
-          'true;true')
-            echo "comment="
-            ;;
-          'false;false')
-            echo "comment=${OLD} was not an immutable release and ${NEW} still is not. :neutral_face:"
-            ;;
-          'true;false')
-            echo "comment=${OLD} was an immutable release but ${NEW} is not. :cry:"
-            ;;
-          'false;true')
-            echo "comment=${OLD} was not an immutable release but ${NEW} is! :smile:"
-            ;;
-          esac
-          } >>"${GITHUB_OUTPUT}"
-      - name: Comment
-        if: steps.check.outputs.comment != ''
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_URL: ${{ github.server_url }}
-          COMMENT: ${{ steps.check.outputs.comment }}
-          NUMBER: ${{ github.event.pull_request.number }}
-          REPO: ${{ github.repository }}
-        run: |
-          URL="${GH_URL}/${REPO}/pull/${NUMBER}"
-          gh pr comment "${URL}" --body "${COMMENT}"
+        uses: github/codeql-action/analyze@v4.39.3
   odgen:
     name: ODGen
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Verify action checksums
         uses: $/.github/actions/ghasum
@@ -180,10 +111,15 @@ jobs:
       - name: Perform ODGen analysis
         uses: ericcornelissen/odgen-action@v1.1.1
         with:
-          vulnerability_type: os_command, code_exec, proto_pollution, ipt, path_traversal
+          vulnerability_type: >
+            os_command,
+            code_exec,
+            proto_pollution,
+            ipt,
+            path_traversal
   reproducible:
     name: Reproducible build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs:
       - build
     steps:
@@ -194,7 +130,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node.js
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.2.0
         with:
           cache: npm
           node-version-file: .nvmrc
@@ -218,11 +154,11 @@ jobs:
         run: shasum --check checksums.txt --strict
   semgrep:
     name: Semgrep
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       security-events: write # To upload SARIF results
     container:
-      image: semgrep/semgrep@sha256:65dcd4408adda7c183a6b4550cb1e9b19f7f627a6fbb7e0559bd466bedc44d7b # 1.172.0
+      image: semgrep/semgrep@sha256:cab19964e6c93019934252a9cd591d9b27df1e5b5d1734b26f4069ae51c295f8 # 1.179.0
     steps:
       - name: Checkout repository
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -231,13 +167,13 @@ jobs:
       - name: Perform Semgrep analysis
         run: semgrep --sarif --output semgrep.sarif
       - name: Upload Semgrep report to GitHub
-        uses: github/codeql-action/upload-sarif@5595ccaf912efad79be6eef63a5619ff05969be3 # v4.37.6
+        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
         if: failure() || success()
         with:
           sarif_file: semgrep.sarif
   test:
     name: Test
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs:
       - build
     steps:
@@ -248,7 +184,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node.js
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.2.0
         with:
           cache: npm
           node-version-file: .nvmrc
@@ -258,7 +194,7 @@ jobs:
         run: npm run coverage
   test-compat:
     name: Compatibility tests
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs:
       - test
     strategy:
@@ -277,7 +213,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node.js
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.2.0
         with:
           cache: npm
           node-version: ${{ matrix.node-version }}
@@ -292,7 +228,7 @@ jobs:
         run: npm run test:compat
   test-mutation:
     name: Mutation tests
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs:
       - test
     steps:
@@ -303,7 +239,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node.js
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.2.0
         with:
           cache: npm
           node-version-file: .nvmrc

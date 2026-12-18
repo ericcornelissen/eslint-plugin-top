@@ -16,7 +16,7 @@ permissions: read-all
 jobs:
   initiate:
     name: Initiate
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write # To push a commit
       pull-requests: write # To open a Pull Request
@@ -28,12 +28,12 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Node.js
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.2.0
         with:
           cache: npm
           node-version-file: .nvmrc
       - name: Create automation token
-        uses: actions/create-github-app-token@v3.1.1
+        uses: actions/create-github-app-token@v3.3.0
         id: automation-token
         with:
           client-id: ${{ secrets.AUTOMATION_APP_ID }}
@@ -72,9 +72,12 @@ jobs:
           ### Merge checklist
 
           - [ ] All continuous integration checks passed.
-          - [ ] The version number is consistently updated in `package.json` and `package-lock.json`.
-          - [ ] A new release is added to `CHANGELOG.md` with the correct version number and date.
-          - [ ] The new version number is in accordance with [Semantic Versioning].
+          - [ ] The version number is consistently updated in `package.json`
+                and `package-lock.json`.
+          - [ ] A new release is added to `CHANGELOG.md` with the correct
+                version number and date.
+          - [ ] The new version number is in accordance with [Semantic
+                Versioning].
           - [ ] There are no unexpected changes in the Pull Request.
 
           ---
