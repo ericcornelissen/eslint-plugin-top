@@ -1,33 +1,8 @@
 {
-  "GHSA-73rr-hh4g-fpgx": {
-    "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Pending mocha@12.0.0"
-  },
-  "GHSA-5c6j-r48x-rmvq": {
-    "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Pending mocha@12.0.0"
-  },
-  "GHSA-qj8w-gfj5-8c6v": {
-    "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Pending mocha@12.0.0"
-  },
-  "GHSA-m5mm-p8h7-m29v": {
-    "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Pending mocha@12.0.0"
-  },
   "GHSA-238p-pmpm-9mq7": {
     "active": true,
     "expiry": "2027-01-01",
     "notes": "Tracked in https://github.com/micromark/micromark-extension-math/pull/14"
-  },
-  "GHSA-3g3m-2fjr-6pw4": {
-    "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Backported to 13.0.7 (https://github.com/isaacs/node-glob/issues/664)"
   },
   "GHSA-qxr8-q827-836c": {
     "active": true,

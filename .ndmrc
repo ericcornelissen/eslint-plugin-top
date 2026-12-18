@@ -1,22 +1,4 @@
 {
-  "eslint@8.0.1": {
-    "*": {
-      "#ignore": "eslint@8.0.1 is only used for compatibility testing"
-    }
-  },
-  "eslint@9.0.0": {
-    "*": {
-      "#ignore": "eslint@9.0.0 is only used for compatibility testing"
-    }
-  },
-  "mocha@^11.7.4": {
-    "*": {
-      "glob@10.5.0": {
-        "#ignore": "Bumped for Mocha 12.0.0; See https://github.com/mochajs/mocha/pull/5546",
-        "#expire": "2027-01-01"
-      }
-    }
-  },
   "+": {
     "glob@v13": {
       "#ignore": "low to no impact, updates needs to propagate across the ecosystem",
