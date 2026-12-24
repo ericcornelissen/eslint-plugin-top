@@ -54,7 +54,7 @@
     "eslint-plugin-yml": "3.10.0",
     "eslint-v10": "npm:eslint@10.0.0",
     "eslint-v8": "npm:eslint@8.0.1",
-    "eslint-v9": "npm:eslint@9.0.0",
+    "eslint-v9": "npm:eslint@9.39.5",
     "licensee": "12.0.1",
     "lockfile-lint": "5.1.0",
     "mocha": "11.8.0",
