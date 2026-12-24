@@ -10,7 +10,7 @@ Versioning].
 
 ## Unreleased
 
-- _No changes yet_
+- ([#2177]) Add names to the preset configurations.
 
 ## 3.6.4 (2026-09-06)
 
@@ -279,3 +279,4 @@ Versioning].
 [#1884]: https://github.com/ericcornelissen/eslint-plugin-top/pull/1884
 [#1947]: https://github.com/ericcornelissen/eslint-plugin-top/pull/1947
 [#2056]: https://github.com/ericcornelissen/eslint-plugin-top/pull/2056
+[#2177]: https://github.com/ericcornelissen/eslint-plugin-top/pull/2177

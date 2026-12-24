@@ -3,6 +3,7 @@
 import * as plugin from '../index';
 
 export const configStrict = {
+  name: 'top/strict',
   plugins: {top: plugin},
   rules: {
     'top/no-top-level-side-effects': [

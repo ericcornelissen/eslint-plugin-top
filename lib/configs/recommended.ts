@@ -3,6 +3,7 @@
 import * as plugin from '../index';
 
 export const configRecommended = {
+  name: 'top/recommended',
   plugins: {top: plugin},
   rules: {
     'top/no-top-level-side-effects': [
