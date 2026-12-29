@@ -57,7 +57,7 @@
     "eslint-v9": "npm:eslint@9.0.0",
     "licensee": "13.0.0",
     "lockfile-lint": "5.1.0",
-    "mocha": "11.8.0",
+    "mocha": "11.8.2",
     "npm-package-json-lint": "11.6.0",
     "npm-run-all2": "9.1.0",
     "nve": "18.0.3",
