@@ -3,4 +3,5 @@
 * text=auto
 
 # don't diff machine generated files
+gha.sum -diff
 package-lock.json -diff
