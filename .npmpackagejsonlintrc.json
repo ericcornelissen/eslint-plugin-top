@@ -1,5 +1,6 @@
 {
   "rules": {
+    "engines-format": "error",
     "require-author": "error",
     "require-bin": "off",
     "require-bugs": "error",
@@ -121,6 +122,7 @@
 
     "prefer-property-order": "off",
     "no-duplicate-properties": "error",
+    "no-restricted-properties": "off",
 
     "prefer-no-bin": "error",
     "prefer-no-contributors": "off",
