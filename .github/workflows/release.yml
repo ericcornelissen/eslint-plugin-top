@@ -32,12 +32,6 @@ jobs:
         with:
           cache: npm
           node-version-file: .nvmrc
-      - name: Create automation token
-        uses: actions/create-github-app-token@v3.5.0
-        id: automation-token
-        with:
-          client-id: ${{ secrets.AUTOMATION_APP_ID }}
-          private-key: ${{ secrets.AUTOMATION_APP_PRIVATE_KEY }}
       - name: Install dependencies
         run: npm clean-install
       - name: Bump version
@@ -48,7 +42,6 @@ jobs:
         run: node scripts/bump-changelog.js
       - name: Create Pull Request
         env:
-          GH_TOKEN: ${{ steps.automation-token.outputs.token }}
           REPOSITORY: ${{ github.repository }}
           UPDATE_TYPE: ${{ github.event.inputs.update_type }}
         run: |
