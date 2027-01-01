@@ -1,167 +1,237 @@
 {
   "GHSA-73rr-hh4g-fpgx": {
     "active": true,
-    "expiry": "2027-01-01",
+    "expiry": "2027-06-01",
     "notes": "Pending mocha@12.0.0"
+  },
+  "GHSA-3g3m-2fjr-6pw4": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Pending mocha@12.0.0"
+  },
+  "GHSA-qxr8-q827-836c": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/istanbuljs/test-exclude/issues/78; Pending mocha@12.0.0"
+  },
+  "GHSA-ph72-6qx5-m2gq": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/istanbuljs/test-exclude/issues/78, https://github.com/jslicense/licensee.js/pull/112; Pending mocha@12.0.0"
+  },
+  "GHSA-w4g8-mp59-hhc3": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/istanbuljs/test-exclude/issues/78, https://github.com/jslicense/licensee.js/pull/112; Pending mocha@12.0.0"
+  },
+  "GHSA-238p-pmpm-9mq7": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/micromark/micromark-extension-math/pull/14"
+  },
+  "GHSA-g3hv-75wg-m249": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/stryker-mutator/stryker-js/pull/6363, https://github.com/istanbuljs/test-exclude/issues/76, https://github.com/jslicense/licensee.js/pull/112; Pending mocha@12.0.0; Not tracked type-coverage"
+  },
+  "GHSA-c859-jr93-m5j4": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/stryker-mutator/stryker-js/pull/6363, https://github.com/istanbuljs/test-exclude/issues/76, https://github.com/jslicense/licensee.js/pull/112; Pending mocha@12.0.0; Not tracked type-coverage"
+  },
+  "GHSA-p9q2-3w37-w9wr": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/stryker-mutator/stryker-js/pull/6363, https://github.com/istanbuljs/test-exclude/issues/76, https://github.com/jslicense/licensee.js/pull/112, https://github.com/tclindner/npm-package-json-lint/pull/2126; Pending mocha@12.0.0; Not tracked type-coverage"
+  },
+  "GHSA-69rp-mmxg-f33g": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/stryker-mutator/stryker-js/pull/6363, https://github.com/istanbuljs/test-exclude/issues/76, https://github.com/jslicense/licensee.js/pull/112, https://github.com/tclindner/npm-package-json-lint/pull/2126; Pending mocha@12.0.0; Not tracked type-coverage"
+  },
+  "GHSA-x3pc-7mcg-p4r2": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/stryker-mutator/stryker-js/pull/6363, https://github.com/istanbuljs/test-exclude/issues/76, https://github.com/jslicense/licensee.js/pull/112, https://github.com/tclindner/npm-package-json-lint/pull/2126; Pending mocha@12.0.0; Not tracked type-coverage"
   },
   "GHSA-5c6j-r48x-rmvq": {
     "active": true,
-    "expiry": "2027-01-01",
+    "expiry": "2027-06-01",
     "notes": "Pending mocha@12.0.0"
   },
   "GHSA-qj8w-gfj5-8c6v": {
     "active": true,
-    "expiry": "2027-01-01",
+    "expiry": "2027-06-01",
     "notes": "Pending mocha@12.0.0"
   },
   "GHSA-m5mm-p8h7-m29v": {
     "active": true,
-    "expiry": "2027-01-01",
+    "expiry": "2027-06-01",
     "notes": "Pending mocha@12.0.0"
-  },
-  "GHSA-238p-pmpm-9mq7": {
-    "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Tracked in https://github.com/micromark/micromark-extension-math/pull/14"
-  },
-  "GHSA-3g3m-2fjr-6pw4": {
-    "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Backported to 13.0.7 (https://github.com/isaacs/node-glob/issues/664)"
-  },
-  "GHSA-qxr8-q827-836c": {
-    "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
-  },
-  "GHSA-c6wh-w8c3-cv3g": {
-    "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
-  },
-  "GHSA-g3hv-75wg-m249": {
-    "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
-  },
-  "GHSA-c859-jr93-m5j4": {
-    "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
-  },
-  "GHSA-3924-r96c-gp9w": {
-    "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
   },
   "GHSA-25mm-r35j-6hgm": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-mhqm-9wj8-w7r4": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-jmj2-9c5q-vw73": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-hqgx-p3r3-2cfg": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-gvrf-jx37-rjv5": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-6wwr-g865-f46r": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-4pf9-5fpx-xmr6": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-3wwj-8j6r-q339": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-98v3-7xjr-fg83": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-wpwg-r92p-fjjh": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-rgjp-p5j7-w36x": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-qv2w-fc3h-pm27": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-p96f-8xj2-g85p": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-mpg7-vg3p-wc3m": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-ffhw-4r4q-5cwv": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-7c32-79xj-j3jp": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-72fp-85cc-g945": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-xm6h-2993-3ch9": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-9hmx-4f52-v64x": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
-  },
-  "GHSA-9239-v992-p74f": {
-    "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-5qxq-cgm8-6j7r": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   },
   "GHSA-343g-5v7x-x325": {
     "active": true,
-    "expiry": "2027-01-01",
-    "notes": "Low to no impact, updates needs to propagate across the ecosystem"
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
+  },
+  "GHSA-9239-v992-p74f": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
+  },
+  "GHSA-hjrx-998g-jwmr": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
+  },
+  "GHSA-9pfw-68pj-348w": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
+  },
+  "GHSA-2h56-6pjq-xv8m": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
+  },
+  "GHSA-5vw7-xqq4-x9hg": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
+  },
+  "GHSA-5mp5-f8vr-fwgg": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
+  },
+  "GHSA-qm2x-gh7j-rqqf": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
+  },
+  "GHSA-8282-h5g3-523j": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
+  },
+  "GHSA-844h-fxvq-x544": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
+  },
+  "GHSA-p4w4-63wp-74wq": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
+  },
+  "GHSA-fv35-hr65-fh5c": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
+  },
+  "GHSA-q375-c72j-q2hj": {
+    "active": true,
+    "expiry": "2027-06-01",
+    "notes": "Tracked in https://github.com/npm/pacote/issues/556"
   }
 }
