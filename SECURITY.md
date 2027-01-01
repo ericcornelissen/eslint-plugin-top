@@ -36,7 +36,7 @@ user is considered untrusted.
 ## Advisories
 
 An advisory will be created only if a vulnerability affects at least one
-released versions of the project. The affected versions range of an advisory
+released version of the project. The affected version range of an advisory
 will by default include all unsupported versions of the project at the time of
 disclosure.
 
