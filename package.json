@@ -62,7 +62,7 @@
     "nve": "18.0.3",
     "prettier": "3.9.6",
     "publint": "0.3.25",
-    "secretlint": "14.1.0",
+    "secretlint": "15.5.0",
     "strip-directives": "2.2.2",
     "ts-node": "10.9.2",
     "type-coverage": "2.32.0",
